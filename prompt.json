@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "plugin": "zpm-zsh/pr-char",
+  "name": "Prompt character",
+  "description": "Prompt character that is green after a successful command and red after a failed one.",
+  "target": "segment",
+  "side": "left",
+  "alternativeTo": "zpm-zsh/pr-user",
+  "variable": "pr_char",
+  "async": false,
+  "requires": {
+    "plugins": [
+      "zpm-zsh/colors"
+    ]
+  },
+  "settings": {
+    "PR_CHAR_SYMBOL": {
+      "type": "string",
+      "default": "❯",
+      "description": "Prompt character for a regular user."
+    },
+    "PR_CHAR_ROOT_SYMBOL": {
+      "type": "string",
+      "default": "#",
+      "description": "Prompt character for root."
+    }
+  },
+  "variants": [
+    {
+      "id": "root",
+      "description": "Root: red symbol.",
+      "when": {
+        "root": true
+      },
+      "sample": [
+        {
+          "text": "{PR_CHAR_ROOT_SYMBOL}",
+          "style": [
+            "red",
+            "bold"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "error",
+      "description": "The last command failed: red symbol.",
+      "when": {
+        "exit": "error"
+      },
+      "sample": [
+        {
+          "text": "{PR_CHAR_SYMBOL}",
+          "style": [
+            "red",
+            "bold"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ok",
+      "description": "The last command succeeded: green symbol.",
+      "sample": [
+        {
+          "text": "{PR_CHAR_SYMBOL}",
+          "style": [
+            "green",
+            "bold"
+          ]
+        }
+      ]
+    }
+  ]
+}
